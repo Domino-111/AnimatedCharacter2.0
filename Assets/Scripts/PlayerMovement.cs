@@ -12,9 +12,13 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 movementVector; // Direction of movement
     private Vector3 meshDirection; // Direction the mesh faces
 
+    private Animator ani;
+    private float xMotion, zMotion;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        ani = GetComponentInChildren<Animator>();
     }
 
     void Start()
@@ -65,6 +69,16 @@ public class PlayerMovement : MonoBehaviour
         {
             currentSpeed = 0;
         }
+
+        // Animation Triggers
+        ani.SetBool("isWalking?", movementVector.magnitude > 0);
+        ani.SetBool("isRunning?", Input.GetKey(KeyCode.LeftShift));
+        ani.SetBool("Locked?", Input.GetMouseButton(1));
+
+        zMotion = Mathf.MoveTowards(zMotion, Input.GetAxis("Vertical"), 5 * Time.deltaTime);
+        xMotion = Mathf.MoveTowards(xMotion, Input.GetAxis("Horizontal"), 5 * Time.deltaTime);
+        ani.SetFloat("Z", zMotion);
+        ani.SetFloat("X", xMotion);
     }
 
     // Every 0.02 seconds (50 fps)
