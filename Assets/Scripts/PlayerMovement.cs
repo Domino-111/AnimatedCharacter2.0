@@ -12,6 +12,9 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 movementVector; // Direction of movement
     private Vector3 meshDirection; // Direction the mesh faces
 
+    public bool equipped = false;
+    public GameObject sword;
+
     private Animator ani;
     private float xMotion, zMotion;
 
@@ -79,6 +82,19 @@ public class PlayerMovement : MonoBehaviour
         xMotion = Mathf.MoveTowards(xMotion, Input.GetAxis("Horizontal"), 5 * Time.deltaTime);
         ani.SetFloat("Z", zMotion);
         ani.SetFloat("X", xMotion);
+
+        if (equipped == true && Input.GetMouseButtonDown(0))
+        {
+            ani.SetTrigger("Swing");
+        }
+
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            equipped = !equipped;
+            ani.SetBool("Equipped", equipped);
+        }
+
+        ani.SetBool("Grounded?", grounded);
     }
 
     // Every 0.02 seconds (50 fps)
